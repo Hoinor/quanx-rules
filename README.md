@@ -62,16 +62,15 @@ https://raw.githubusercontent.com/Hoinor/quanx-rules/main/rules/reject.list, tag
 
 ## Egern 金融 App 分流
 
-Egern 使用两份 YAML 规则集，分别绑定香港和英国策略：
+Egern 使用一份 YAML 规则集，将三款金融 App 统一绑定英国策略：
 
 | 规则集 | 用途 | 订阅链接 |
 | --- | --- | --- |
-| `egern/finance-hk.yaml` | Ethena Pay → `香港节点` | [Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-hk.yaml) |
-| `egern/finance-uk.yaml` | ether.fi、Pulsar Money → `英国节点` | [Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-uk.yaml) |
+| `egern/finance-uk.yaml` | Ethena Pay、ether.fi、Pulsar Money → `英国节点` | [Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-uk.yaml) |
 
-将 [examples/egern-finance.yaml](examples/egern-finance.yaml) 中的两个策略组合并到主配置的 `policy_groups`，把两个 `rule_set` 条目放在 `rules` 列表顶部。同名策略组已存在时复用；示例中的 `机场订阅` 应对应实际的节点订阅组。
+将 [examples/egern-finance.yaml](examples/egern-finance.yaml) 中的英国策略组合并到主配置的 `policy_groups`，把 `rule_set` 条目放在 `rules` 列表顶部。同名策略组已存在时复用；示例中的 `机场订阅` 应对应实际的节点订阅组。此前导入过香港规则的配置，应移除 `finance-hk.yaml` 条目，避免它先匹配 Ethena。
 
-策略组按节点名称筛选地区，并采用手动选择。导入后更新节点和规则资源，在 `香港节点`、`英国节点` 中各选一个对应地区的节点。如果某组为空，需要添加含该地区节点的订阅，或调整筛选表达式以匹配实际节点名称。
+策略组按节点名称筛选英国节点，并采用手动选择。导入后更新节点和规则资源，在 `英国节点` 中选定一个节点。如果该组为空，需要添加含英国节点的订阅，或调整筛选表达式以匹配实际节点名称。
 
 规则集每 48 小时检查更新，域名范围与 `rules/finance-apps.list` 保持对应。规则文件不包含节点订阅、账号或证书。
 
