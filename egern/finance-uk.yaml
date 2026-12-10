@@ -1,0 +1,8 @@
+# Egern：ether.fi 与 Pulsar Money，绑定“英国节点”策略组。
+# 与 rules/finance-apps.list 中的英国规则对应。
+domain_suffix_set:
+  - ether.fi
+  - pulsar.money
+# Pulsar 官网静态资源；尚未确认手机 App 是否依赖。
+domain_set:
+  - pulsarmoney.b-cdn.net

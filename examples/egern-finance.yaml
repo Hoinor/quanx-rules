@@ -1,0 +1,31 @@
+# 合并用配置片段，不能替代完整主配置。
+# “机场订阅”必须是主配置中已有的节点订阅组；名称不同时请替换。
+# 香港、英国策略组都需要有对应地区的节点，导入后检查并手动选择。
+policy_groups:
+  - select:
+      name: 香港节点
+      policies:
+        - 机场订阅
+      flatten: true
+      filter: '(?i)(🇭🇰|香港|\bHK\b|Hong[\s_-]*Kong)'
+      hidden: false
+  - select:
+      name: 英国节点
+      policies:
+        - 机场订阅
+      flatten: true
+      filter: '(?i)(🇬🇧|英国|英國|\bUK\b|United[\s_-]*Kingdom|Great[\s_-]*Britain|London|伦敦|倫敦)'
+      hidden: false
+
+# 插入主配置 rules 列表顶部，在通用规则和 default 之前。
+rules:
+  - rule_set:
+      match: https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-hk.yaml
+      policy: 香港节点
+      update_interval: 172800
+      disabled: false
+  - rule_set:
+      match: https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-uk.yaml
+      policy: 英国节点
+      update_interval: 172800
+      disabled: false

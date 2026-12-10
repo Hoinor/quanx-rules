@@ -1,6 +1,6 @@
 # quanx-rules
 
-用于维护个人 Quantumult X（QuanX）分流规则与重写资源。
+用于维护个人 Quantumult X（QuanX）分流规则与重写资源，以及 Egern 金融 App 分流规则。
 
 ## 规则文件
 
@@ -59,6 +59,23 @@ https://raw.githubusercontent.com/Hoinor/quanx-rules/main/rules/reject.list, tag
 将此资源放在可能匹配相同域名的通用币圈、代理规则之前。若之前已在 `[filter_local]` 添加这些域名的 `proxy` 规则，请一并移除或改为表中的策略，避免继续命中旧出口。更新资源并重新建立连接后，在网络活动中核对实际策略和节点。
 
 域名来自三款 App 的官方关联资料；Pulsar CDN 来自官网静态资源。规则是已确认域名的基础分流，尚未通过手机流量日志验证所有登录、支付和第三方接口。具体来源保留在规则文件注释中。
+
+## Egern 金融 App 分流
+
+Egern 使用两份 YAML 规则集，分别绑定香港和英国策略：
+
+| 规则集 | 用途 | 订阅链接 |
+| --- | --- | --- |
+| `egern/finance-hk.yaml` | Ethena Pay → `香港节点` | [Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-hk.yaml) |
+| `egern/finance-uk.yaml` | ether.fi、Pulsar Money → `英国节点` | [Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/egern/finance-uk.yaml) |
+
+将 [examples/egern-finance.yaml](examples/egern-finance.yaml) 中的两个策略组合并到主配置的 `policy_groups`，把两个 `rule_set` 条目放在 `rules` 列表顶部。同名策略组已存在时复用；示例中的 `机场订阅` 应对应实际的节点订阅组。
+
+策略组按节点名称筛选地区，并采用手动选择。导入后更新节点和规则资源，在 `香港节点`、`英国节点` 中各选一个对应地区的节点。如果某组为空，需要添加含该地区节点的订阅，或调整筛选表达式以匹配实际节点名称。
+
+规则集每 48 小时检查更新，域名范围与 `rules/finance-apps.list` 保持对应。规则文件不包含节点订阅、账号或证书。
+
+格式参考：[Egern 策略组](https://egernapp.com/docs/configuration/policy_groups)、[Egern 分流规则](https://egernapp.com/docs/configuration/rules)。
 
 ## 微信直连规则
 

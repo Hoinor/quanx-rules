@@ -1,0 +1,5 @@
+# Egern：Ethena Pay，绑定“香港节点”策略组。
+# 与 rules/finance-apps.list 中的香港规则对应。
+domain_suffix_set:
+  - ethena.fi
+  - ethenapay-api.co
